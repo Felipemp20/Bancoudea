@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "BancoUDEA Creditos GraphQL - Lab 6",
+    "description": "Pruebas de la API GraphQL de creditos (Spring Boot 3 / Java 17).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [ { "key": "baseUrl", "value": "http://localhost:8080/graphql" } ],
+  "item": [
+    {
+      "name": "1. grantCredit (otorgar credito)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "graphql", "graphql": {
+          "query": "mutation { grantCredit(accountNumber: \"1001\", creditType: MORTGAGE, amount: 150000000, termMonths: 240) { id creditType status amount interestRate termMonths requestDate accountNumber customerFirstName customerLastName } }",
+          "variables": "" } }
+      }
+    },
+    {
+      "name": "2. creditById (estado del credito)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "graphql", "graphql": {
+          "query": "query { creditById(id: 1) { id creditType status amount interestRate accountNumber customerFirstName } }",
+          "variables": "" } }
+      }
+    },
+    {
+      "name": "3. creditsByCategory (por categoria)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "graphql", "graphql": {
+          "query": "query { creditsByCategory(creditType: MORTGAGE) { id amount status accountNumber } }",
+          "variables": "" } }
+      }
+    },
+    {
+      "name": "4. updateCreditStatus (cambiar estado)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "graphql", "graphql": {
+          "query": "mutation { updateCreditStatus(id: 1, status: APPROVED) { id status } }",
+          "variables": "" } }
+      }
+    },
+    {
+      "name": "5. allCredits / creditsByAccount",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "graphql", "graphql": {
+          "query": "query { allCredits { id creditType status amount customerFirstName } creditsByAccount(accountNumber: \"1001\") { id creditType status } }",
+          "variables": "" } }
+      }
+    }
+  ]
+}

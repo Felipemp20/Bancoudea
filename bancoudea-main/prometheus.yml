@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'spring-actuator'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # Dentro de la red de docker-compose el servicio se resuelve por su nombre
+      - targets: ['bancoudea:8080']

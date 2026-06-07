@@ -1,0 +1,63 @@
+# ===================== ENUMS =====================
+
+# Categorias de credito que ofrece el banco
+enum CreditType {
+  MORTGAGE
+  VEHICLE
+  FREE_INVESTMENT
+  EDUCATIONAL
+  BUSINESS
+}
+
+# Estados posibles de un credito
+enum CreditStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DISBURSED
+  PAID
+  IN_ARREARS
+}
+
+# ===================== TIPOS =====================
+
+type Credit {
+  id: ID!
+  creditType: CreditType!
+  status: CreditStatus!
+  amount: Float!
+  interestRate: Float!
+  termMonths: Int!
+  requestDate: String!
+  accountNumber: String!
+  customerFirstName: String!
+  customerLastName: String!
+}
+
+# ===================== QUERIES =====================
+
+type Query {
+  # Lista todos los creditos
+  allCredits: [Credit]
+  # Consulta el estado / detalle de un credito por su ID
+  creditById(id: ID!): Credit
+  # Lista todos los creditos por categoria/tipo
+  creditsByCategory(creditType: CreditType!): [Credit]
+  # Lista los creditos de un cliente por su numero de cuenta
+  creditsByAccount(accountNumber: String!): [Credit]
+}
+
+# ===================== MUTATIONS =====================
+
+type Mutation {
+  # Otorga un credito a un cliente (estado inicial PENDING)
+  grantCredit(
+    accountNumber: String!,
+    creditType: CreditType!,
+    amount: Float!,
+    termMonths: Int!
+  ): Credit
+
+  # Cambia el estado de un credito
+  updateCreditStatus(id: ID!, status: CreditStatus!): Credit
+}
